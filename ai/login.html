@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Aharavanam AI | Owner sign in</title>
+<style>
+:root{--forest:#244b38;--sage:#e4ecdf;--cream:#f7f5ed;--ink:#25342b;--muted:#68766c}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--cream);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);padding:20px}
+main{width:min(100%,420px);background:#fff;border:1px solid #e3e8df;border-radius:18px;padding:30px;box-shadow:0 12px 36px #244b3812}
+.brand{font-weight:850;letter-spacing:.04em;color:var(--forest)}h1{font-size:1.6rem;margin:24px 0 6px}p{color:var(--muted)}label{display:block;font-weight:650;margin:22px 0 7px}input,button{width:100%;font:inherit;border-radius:10px;padding:13px;border:1px solid #dce4d9}button{margin-top:14px;background:var(--forest);color:#fff;border:0;font-weight:750;cursor:pointer}button:disabled{opacity:.65}#message{min-height:24px;font-size:.92rem;color:#9a3d2d}.hint{font-size:.82rem;margin-top:20px}
+</style></head>
+<body><main>
+<div class="brand">🌱 AHARAVANAM AI</div><h1>Owner sign in</h1>
+<p>This private workspace is restricted to the authorised Aharavanam owner.</p>
+<form id="login"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required maxlength="256" autofocus><button id="submit" type="submit">Sign in securely</button></form>
+<div id="message" role="status"></div><p class="hint">Your session expires automatically after 8 hours. Do not share your password.</p>
+</main>
+<script>
+const form=document.getElementById("login"),message=document.getElementById("message"),button=document.getElementById("submit");
+fetch("/api/ai/auth/session",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(d.authenticated)location.replace("/ai/admin/leads.html")}).catch(()=>{});
+form.addEventListener("submit",async e=>{
+ e.preventDefault();message.textContent="";button.disabled=true;button.textContent="Signing in…";
+ try{
+  const response=await fetch("/api/ai/auth/login",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify({password:document.getElementById("password").value})});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||"Sign in failed.");
+  location.replace("/ai/admin/leads.html");
+ }catch(error){message.textContent=error.message;button.disabled=false;button.textContent="Sign in securely";}
+});
+</script></body></html>
