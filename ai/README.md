@@ -1,60 +1,55 @@
 # Aharavanam AI — Milestone 1: Enquiry-to-Lead Management
 
-This is a separate development implementation for Aharavanam. It does not connect to, reuse, or share any ElderJoy or 1CrClub systems.
+This is a separate development implementation for Aharavanam. It does not connect to or share any ElderJoy or 1CrClub systems.
 
-## What is included
+## Included
 
-- `schema.sql`: D1 tables for leads and a simple activity history.
-- `functions/api/ai/leads.js`: private API to list, add and update leads.
-- `admin/leads.html`: a responsive lead review dashboard.
-- Rule-based category and priority suggestions. These are aids for the owner, not automated business decisions.
+- `schema.sql`: D1 tables for leads and activity history.
+- `functions/api/ai/leads.js`: private lead API.
+- `admin/leads.html`: owner lead-review dashboard.
+- `login.html` and `auth.js`: password login with an 8-hour signed, HttpOnly, Secure, SameSite=Strict session cookie.
+- Rule-based category and priority suggestions. The owner makes all business decisions.
 
-## Important current state
+## Current state and safeguards
 
-The public Aharavanam website form currently submits to the existing Google Apps Script / Google Sheet workflow. That process has deliberately not been changed. This Milestone 1 code does **not** yet import those existing Sheet rows automatically.
+The public Aharavanam enquiry form and its existing Google Apps Script / Google Sheet workflow have not been changed. No live enquiry data has been imported. No production domain, DNS, or production Worker has been modified.
 
-The dashboard and API are not ready to deploy until the Cloudflare setup below is complete. Do not publish the dashboard as a public page.
+The dashboard is not ready for use until the two Worker secrets below are configured and the development deployment is tested. Never place either secret in source code, GitHub, a chat message, or a browser page.
 
-## Required Cloudflare setup before deployment
+## Required Worker secrets
 
-1. Create a **new, dedicated D1 database for Aharavanam AI**. Do not select a database used by ElderJoy, 1CrClub or any other project.
-2. Apply `schema.sql` to that new database.
-3. Add a D1 binding named `DB` to this Aharavanam Pages project, pointing only to the new Aharavanam AI database.
-4. Configure Cloudflare Access with an allow policy for the owner's authorised email address, protecting both:
-   - `/ai/admin/*`
-   - `/api/ai/*`
-5. Set Pages Function environment variables:
-   - `CF_ACCESS_TEAM_DOMAIN`: the exact Cloudflare Access team issuer URL, e.g. `https://your-team.cloudflareaccess.com` (no trailing slash).
-   - `CF_ACCESS_AUD`: the Application Audience (AUD) tag for the protected Access application.
-6. Deploy only the development branch and test with dummy records first.
+Set these secrets on the dedicated development Worker `aharavanam-ai-lab`:
 
-The API verifies the Cloudflare Access JWT signature, issuer, audience and expiry. The browser dashboard does not contain an API key or password. The Access policy must protect the page and API routes; the code is not a substitute for configuring that policy.
+- `AI_OWNER_PASSWORD`: choose a unique password of at least 16 characters. Do not reuse an email, website, or Cloudflare password.
+- `AI_SESSION_SECRET`: a separate random secret of at least 32 random bytes. Generate it with a trusted password manager's random generator. Keep it private.
+
+Both must be configured as Worker secrets (not plain-text variables). The authorised owner account is fixed to `elderjoyy@gmail.com`. Do not send the password or session secret to anyone.
+
+The Worker uses HMAC-SHA256 to sign sessions, checks expiry on every protected request, and sets an HttpOnly, Secure, SameSite=Strict cookie. The session expires after 8 hours. Login and logout requests require same-origin requests. Keep the development hostname private and do not add a public custom domain.
+
+## Database
+
+The dedicated Aharavanam AI D1 database is:
+- Name: `aharavanam-ai-dev`
+- ID: `ad14ded5-b7a1-4096-a88a-a50c800ca9d4`
+
+The Worker configuration binds it as `DB`. Never select a database used by ElderJoy, 1CrClub or another project.
 
 ## Existing enquiry form and data
 
-Keep the current website form and Google Apps Script destination intact during this phase. Before moving real personal data, agree the import process and retention/access policy. A CSV export from the existing registration Sheet can be used for a controlled first import after the database is provisioned and tested. Do not paste real people's contact details into chat or commit them to GitHub.
+Keep the current website form and Google Apps Script destination intact during this phase. This milestone does not import existing Sheet rows automatically. Before moving personal data, agree the import process and retention/access policy. Do not paste real people's contact details into chat or commit them to GitHub.
 
 ## Lead workflow
 
 Statuses: New → Contacted → Qualified → Proposal → Converted / Closed. On hold is available when a lead is waiting.
 
-Lead categories are suggested from the interest/message text:
-- Institution
-- Land partner
-- Home grower
-- Community
-- Experience
-- General
+Categories are suggested from the interest/message text: Institution, Land partner, Home grower, Community, Experience, General. Institution and land-partner enquiries are initially marked as high-priority suggestions. The owner can change these values.
 
-Institution and land-partner enquiries are initially marked as high-priority suggestions. The owner can change priority and status at any time.
+## Not included
 
-## Not included yet
-
-- Automatic sync with Google Sheets.
+- Automatic Google Sheets sync.
 - Sending emails or WhatsApp messages.
 - Automatic follow-up messages or reminders.
 - Public AI chatbot.
 - Quotes, project returns, yield forecasts or commitments.
-- Production deployment or Cloudflare account changes.
-
-These should be added only after the owner reviews the prototype and confirms the next step.
+- Production deployment.
