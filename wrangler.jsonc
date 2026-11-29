@@ -1,8 +1,13 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "bhojvanam",
+  "name": "aharavanam-ai-lab",
   "compatibility_date": "2026-11-07",
-  "assets": {
-    "directory": "."
-  }
+  "pages_build_output_dir": ".",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "aharavanam-ai-dev",
+      "database_id": "ad14ded5-b7a1-4096-a88a-a50c800ca9d4"
+    }
+  ]
 }
