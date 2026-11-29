@@ -6,3 +6,4 @@ worker.js
 functions/**
 ai/schema.sql
 ai/README.md
+ai/auth.js
