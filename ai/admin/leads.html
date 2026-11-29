@@ -22,7 +22,7 @@ small{color:var(--muted)}@media(max-width:760px){.stats{grid-template-columns:re
 </style>
 </head>
 <body>
-<header><div><div class="brand">🌱 AHARAVANAM AI</div><div class="sub">Private lead desk · Milestone 1</div></div><div class="sub">Lead review & follow-up</div></header>
+<header><div><div class="brand">🌱 AHARAVANAM AI</div><div class="sub">Private lead desk · Milestone 1</div></div><div style="display:flex;align-items:center;gap:14px"><div class="sub">Lead review & follow-up</div><button id="logout" type="button" class="secondary">Sign out</button></div></header>
 <main>
   <h1>Enquiry leads</h1>
   <p class="meta">Review enquiries, track conversations and set follow-up dates. Category and priority are suggestions; the owner makes all decisions.</p>
@@ -89,7 +89,8 @@ $("leads").addEventListener("click",async event=>{
  catch(e){showNotice(e.message,true);button.disabled=false;button.textContent="Save updates";}
 });
 $("refresh").addEventListener("click",load);$("search").addEventListener("input",render);$("statusFilter").addEventListener("change",render);
-load();
+document.getElementById("logout").addEventListener("click",async()=>{await fetch("/api/ai/auth/logout",{method:"POST",credentials:"same-origin"});location.replace("/ai/login.html");});
+(async()=>{try{const response=await fetch("/api/ai/auth/session",{cache:"no-store"});const session=await response.json();if(!session.authenticated){location.replace("/ai/login.html");return;}load();}catch(e){location.replace("/ai/login.html");}})();
 </script>
 </body>
 </html>
