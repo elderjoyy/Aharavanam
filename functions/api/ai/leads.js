@@ -160,3 +160,7 @@ export async function onRequest(context) {
     return json({ error: "The request could not be completed." }, 500);
   }
 }
+
+export async function isAccessAuthorized(request, env) {
+  return verifyAccess(request, env);
+}
