@@ -13,40 +13,7 @@ function decodePart(value) {
   return JSON.parse(atob(padded));
 }
 
-async function verifyAccess(request, env) {
-  const token = request.headers.get("cf-access-jwt-assertion");
-  const teamDomain = String(env.CF_ACCESS_TEAM_DOMAIN || "").replace(/\/$/, "");
-  const audience = env.CF_ACCESS_AUD;
-  if (!token || !teamDomain || !audience) return false;
-
-  try {
-    const [encodedHeader, encodedPayload, encodedSignature] = token.split(".");
-    if (!encodedHeader || !encodedPayload || !encodedSignature) return false;
-    const header = decodePart(encodedHeader);
-    const payload = decodePart(encodedPayload);
-    if (header.alg !== "RS256" || !header.kid) return false;
-
-    const now = Math.floor(Date.now() / 1000);
-    const audOk = Array.isArray(payload.aud) ? payload.aud.includes(audience) : payload.aud === audience;
-    if (!audOk || payload.iss !== teamDomain || !payload.exp || payload.exp <= now) return false;
-    if (payload.nbf && payload.nbf > now) return false;
-
-    const jwksResponse = await fetch(teamDomain + "/cdn-cgi/access/certs", { cf: { cacheTtl: 300 } });
-    if (!jwksResponse.ok) return false;
-    const jwks = await jwksResponse.json();
-    const jwk = (jwks.keys || []).find(key => key.kid === header.kid);
-    if (!jwk) return false;
-
-    const publicKey = await crypto.subtle.importKey(
-      "jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]
-    );
-    const signature = Uint8Array.from(atob(encodedSignature.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
-    const signed = new TextEncoder().encode(encodedHeader + "." + encodedPayload);
-    return await crypto.subtle.verify("RSASSA-PKCS1-v1_5", publicKey, signature, signed);
-  } catch {
-    return false;
-  }
-}
+import { verifyOwnerSession } from "../../../ai/auth.js";
 
 function classify(interest = "", message = "") {
   const text = (interest + " " + message).toLowerCase();
@@ -76,7 +43,7 @@ async function addEvent(db, leadId, eventType, detail = "") {
 
 export async function onRequest(context) {
   const { request, env } = context;
-  if (!await verifyAccess(request, env)) return json({ error: "Authentication required." }, 401);
+  if (!await verifyOwnerSession(request, env)) return json({ error: "Authentication required." }, 401);
   if (!env.DB) return json({ error: "Database is not configured. Contact the Aharavanam administrator." }, 503);
 
   const url = new URL(request.url);
@@ -161,6 +128,4 @@ export async function onRequest(context) {
   }
 }
 
-export async function isAccessAuthorized(request, env) {
-  return verifyAccess(request, env);
-}
+
