@@ -44,6 +44,7 @@ async function addEvent(db, leadId, eventType, detail = "") {
 export async function onRequest(context) {
   const { request, env } = context;
   if (!await verifyOwnerSession(request, env)) return json({ error: "Authentication required." }, 401);
+  if (request.method !== "GET" && request.headers.get("Origin") !== new URL(request.url).origin) return json({ error: "Request not allowed." }, 403);
   if (!env.DB) return json({ error: "Database is not configured. Contact the Aharavanam administrator." }, 503);
 
   const url = new URL(request.url);
