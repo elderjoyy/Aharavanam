@@ -39,6 +39,7 @@ small{color:var(--muted)}@media(max-width:760px){.stats{grid-template-columns:re
       <option value="">All statuses</option><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="proposal">Proposal</option><option value="on_hold">On hold</option><option value="converted">Converted</option><option value="closed">Closed</option>
     </select>
     <button id="refresh" type="button" class="secondary">Refresh</button>
+    <button id="sampleLead" type="button">Create sample enquiry</button>
   </div>
   <section id="leads" class="leads" aria-live="polite"></section>
   <p><small>Privacy: the dashboard requires the owner password session. Keep the development hostname private.</small></p>
@@ -88,7 +89,22 @@ $("leads").addEventListener("click",async event=>{
  try{const res=await fetch("/api/ai/leads?id="+encodeURIComponent(id),{method:"PATCH",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify(body)});if(!res.ok)throw new Error("Update failed (HTTP "+res.status+").");await load();}
  catch(e){showNotice(e.message,true);button.disabled=false;button.textContent="Save updates";}
 });
-$("refresh").addEventListener("click",load);$("search").addEventListener("input",render);$("statusFilter").addEventListener("change",render);
+$("refresh").addEventListener("click",load);
+$("sampleLead").addEventListener("click",async()=>{
+ const button=$("sampleLead");button.disabled=true;button.textContent="Creating…";
+ try{
+  const res=await fetch("/api/ai/leads",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify({
+   name:"Aharavanam Demo Enquiry (TEST)",phone:"0000000000",email:"demo@example.invalid",
+   city:"Demo City",state:"Demo State",interest:"Institution partnership — sample test only",
+   space:"Sample space",message:"Fictional test record. Not a real enquiry. Safe to delete after testing.",
+   source:"dashboard-test",consent_recorded:false
+  })});
+  const data=await res.json();if(!res.ok)throw new Error(data.error||"Could not create sample enquiry.");
+  await load();showNotice("Sample test enquiry created. You can now update its status, priority, follow-up date and notes.");
+ }catch(error){showNotice(error.message,true);}
+ finally{button.disabled=false;button.textContent="Create sample enquiry";}
+});
+$("search").addEventListener("input",render);$("statusFilter").addEventListener("change",render);
 document.getElementById("logout").addEventListener("click",async()=>{await fetch("/api/ai/auth/logout",{method:"POST",credentials:"same-origin"});location.replace("/ai/login.html");});
 (async()=>{try{const response=await fetch("/api/ai/auth/session",{cache:"no-store"});const session=await response.json();if(!session.authenticated){location.replace("/ai/login.html");return;}load();}catch(e){location.replace("/ai/login.html");}})();
 </script>
