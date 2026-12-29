@@ -8,6 +8,12 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
+    // Serve the official Aharavanam favicon on the AI lab origin as well.
+    if (url.pathname === "/favicon.svg") {
+      const icon = await fetch("https://aharavanam.in/favicon.svg");
+      return new Response(icon.body, { status: icon.status, headers: { "content-type": "image/svg+xml", "cache-control": "public, max-age=3600" } });
+    }
+
     if (url.pathname === "/api/ai/intake") {
       return handleWebsiteIntake(request, env);
     }
