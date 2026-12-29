@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Aharavanam AI | Land & Farm Projects</title>
+<style>
+:root{--forest:#244b38;--sage:#e4ecdf;--cream:#f7f5ed;--ink:#25342b;--muted:#68766c;--line:#e3e8df}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--forest);color:#fff;padding:20px max(20px,calc((100% - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:850}.sub{color:#d7e4d5;font-size:.9rem}a{color:white;text-decoration:none;font-weight:700}
+main{max-width:1180px;margin:28px auto;padding:0 20px}.intro h1{color:var(--forest);font-size:clamp(2rem,4vw,3rem);line-height:1.1}.intro p{color:var(--muted)}
+section{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:20px 0}h2{color:var(--forest);margin-top:0}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}label{display:grid;gap:6px;font-weight:650;font-size:.9rem}input,select,textarea,button{font:inherit;border:1px solid var(--line);border-radius:9px;padding:11px;background:#fff;color:var(--ink)}textarea{min-height:85px}label.full,.full{grid-column:1/-1}button{background:var(--forest);color:white;font-weight:750;cursor:pointer}
+.notice{padding:12px 15px;border-radius:10px;background:var(--sage);color:var(--forest);margin:12px 0}.error{background:#f8e7e2;color:#813e2d}
+.project{border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}.project h3{color:var(--forest);margin:0}.meta{color:var(--muted);font-size:.9rem}.project select{margin:8px 8px 0 0}
+@media(max-width:700px){form{grid-template-columns:1fr}label.full,.full{grid-column:auto}header{align-items:flex-start;flex-direction:column}}
+</style></head><body>
+<header><div><div class="brand">🌱 AHARAVANAM AI</div><div class="sub">Private land & farm service workspace</div></div><a href="/ai/admin/services.html">← Services overview</a></header>
+<main><div class="intro"><h1>Land & Farm Projects</h1><p>Create project records for the three services and keep their intake details in the isolated development database. Use fictional information while testing.</p></div>
+<div id="notice" class="notice" role="status">Checking owner session…</div>
+<section><h2>New service project</h2><form id="create">
+<label>Service<select name="service_type" required><option value="land_planner">AI Land Potential & Development Planner</option><option value="food_forest">AI Food Forest & Plantation Designer</option><option value="farm_monitoring">AI Remote Farm Intelligence & Monitoring</option></select></label>
+<label>Project name<input name="project_name" required maxlength="160" placeholder="Example: Demo 2-acre site plan"></label>
+<label>Customer / contact name<input name="customer_name" required maxlength="120"></label><label>Phone<input name="phone" required maxlength="40" placeholder="Test number only"></label>
+<label>Email<input name="email" type="email" maxlength="160"></label><label>Location<input name="location" maxlength="300" placeholder="Village, district, state; no exact address needed for demo"></label>
+<label>Area value<input name="area_value" maxlength="50" placeholder="e.g. 2"></label><label>Area unit<select name="area_unit"><option value="">Not specified</option><option>acre</option><option>hectare</option><option>sq ft</option><option>sq m</option></select></label>
+<label class="full">Goals / intended use<textarea name="goals" maxlength="3000" placeholder="What does the landowner want to achieve?"></textarea></label>
+<label class="full">Site conditions & available information<textarea name="site_conditions" maxlength="5000" placeholder="Soil, water, terrain, existing trees, access, seasonality; mark unknowns clearly"></textarea></label>
+<label>Budget range<input name="budget_range" maxlength="120" placeholder="Optional; rough planning band"></label><label>Planning horizon<input name="planning_horizon" maxlength="120" placeholder="e.g. 1–3 years"></label>
+<label class="full">Owner notes<textarea name="owner_notes" maxlength="4000"></textarea></label>
+<button class="full" type="submit">Save project record</button></form></section>
+<section><h2>Saved projects</h2><div class="toolbar"><select id="filter"><option value="">All services</option><option value="land_planner">Land Planner</option><option value="food_forest">Food Forest Designer</option><option value="farm_monitoring">Farm Monitoring</option></select><button id="refresh" type="button">Refresh list</button></div><div id="projects"></div></section>
+<section id="monitor"><h2>Add farm monitoring observation</h2><form id="entry">
+<label>Monitoring project<select name="project_id" id="monitorProject" required><option value="">Choose a Farm Monitoring project</option></select></label><label>Date<input type="date" name="entry_date"></label>
+<label>Observation type<select name="observation_type"><option value="general">General field note</option><option value="plant_health">Plant condition (observation only)</option><option value="irrigation">Water / irrigation observation</option><option value="maintenance">Maintenance</option><option value="weather_damage">Weather / damage observation</option></select></label>
+<label class="full">Observations (required)<textarea name="observations" required maxlength="5000" placeholder="Record what was actually observed; do not infer diagnosis"></textarea></label>
+<label class="full">Work completed<textarea name="work_completed" maxlength="3000"></textarea></label><label class="full">Concerns / open questions<textarea name="concerns" maxlength="3000"></textarea></label><label class="full">Next actions<textarea name="next_actions" maxlength="3000"></textarea></label><label class="full">Photo reference (optional note/link, not upload)<input name="photo_reference" maxlength="500"></label><label class="full">Owner review<textarea name="owner_review" maxlength="3000"></textarea></label><button class="full" type="submit">Save observation</button></form></section>
+<p class="meta">AI report drafting, file/photo uploads, customer login and report delivery are not implemented yet. This is owner-only internal project tracking.</p></main>
+<script>
+const $=id=>document.getElementById(id),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const serviceNames={land_planner:"Land Planner",food_forest:"Food Forest Designer",farm_monitoring:"Farm Monitoring"};
+const statuses=["draft","intake_complete","in_review","report_draft","reviewed","active","completed","on_hold"];
+let projects=[];
+function notice(s,err=false){$("notice").textContent=s;$("notice").className=err?"notice error":"notice"}
+async function load(){try{const r=await fetch("/api/ai/services",{cache:"no-store"});const d=await r.json();if(!r.ok)throw Error(d.error||"Load failed");projects=d.projects||[];render();notice("Loaded "+projects.length+" project record(s).")}catch(e){notice(e.message,true)}}
+function render(){const f=$("filter").value,list=projects.filter(p=>!f||p.service_type===f);$("projects").innerHTML=list.length?list.map(p=>'<article class="project"><h3>'+esc(p.project_name)+'</h3><p class="meta">'+esc(serviceNames[p.service_type]||p.service_type)+' · '+esc(p.customer_name)+' · '+esc(p.phone)+' · '+esc(p.location||"Location not entered")+'</p><p>'+esc(p.goals||"Goals not entered")+'</p><label>Status<select data-status="'+esc(p.id)+'">'+statuses.map(s=>'<option value="'+s+'" '+(p.status===s?"selected":"")+'>'+s.replaceAll("_"," ")+'</option>').join("")+'</select></label><button data-save="'+esc(p.id)+'" type="button">Save status</button></article>').join(""):"<p>No projects yet. Add a test project above.</p>";
+$("monitorProject").innerHTML='<option value="">Choose a Farm Monitoring project</option>'+projects.filter(p=>p.service_type==="farm_monitoring").map(p=>'<option value="'+esc(p.id)+'">'+esc(p.project_name)+' — '+esc(p.customer_name)+'</option>').join("")}
+$("create").addEventListener("submit",async e=>{e.preventDefault();const b=Object.fromEntries(new FormData(e.target));try{const r=await fetch("/api/ai/services",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)}),d=await r.json();if(!r.ok)throw Error(d.error||"Could not save");e.target.reset();await load();notice("Project record saved. ID: "+d.id)}catch(x){notice(x.message,true)}});
+$("projects").addEventListener("click",async e=>{const b=e.target.closest("[data-save]");if(!b)return;const id=b.dataset.save,status=$("projects").querySelector('[data-status="'+id+'"]').value;try{const r=await fetch("/api/ai/services?id="+encodeURIComponent(id),{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({status})}),d=await r.json();if(!r.ok)throw Error(d.error);await load();notice("Project status updated")}catch(x){notice(x.message,true)}});
+$("entry").addEventListener("submit",async e=>{e.preventDefault();const b=Object.fromEntries(new FormData(e.target));try{const r=await fetch("/api/ai/monitoring",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)}),d=await r.json();if(!r.ok)throw Error(d.error);e.target.reset();notice("Observation saved. Record ID: "+d.id)}catch(x){notice(x.message,true)}});
+$("filter").addEventListener("change",render);$("refresh").addEventListener("click",load);
+(async()=>{try{const r=await fetch("/api/ai/auth/session",{cache:"no-store"}),s=await r.json();if(!s.authenticated){location.replace("/ai/login.html");return}notice("Owner session verified.");await load()}catch(e){location.replace("/ai/login.html")}})();
+</script></body></html>
