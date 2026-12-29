@@ -3,6 +3,7 @@ import { handleAuth, verifyOwnerSession } from "./ai/auth.js";
 import { handleWebsiteIntake } from "./functions/api/ai/intake.js";
 import { onRequest as serviceProjects } from "./functions/api/ai/services.js";
 import { onRequest as monitoring } from "./functions/api/ai/monitoring.js";
+import { onRequest as reports } from "./functions/api/ai/reports.js";
 
 export default {
   async fetch(request, env, ctx) {
@@ -19,6 +20,7 @@ export default {
     }
 
     if (url.pathname === "/api/ai/services") return serviceProjects({ request, env, ctx });
+    if (url.pathname === "/api/ai/reports") return reports({ request, env, ctx });
     if (url.pathname === "/api/ai/monitoring") return monitoring({ request, env, ctx });
 
     if (url.pathname.startsWith("/api/ai/auth/")) {
