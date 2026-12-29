@@ -1,6 +1,8 @@
 import { onRequest } from "./functions/api/ai/leads.js";
 import { handleAuth, verifyOwnerSession } from "./ai/auth.js";
 import { handleWebsiteIntake } from "./functions/api/ai/intake.js";
+import { onRequest as serviceProjects } from "./functions/api/ai/services.js";
+import { onRequest as monitoring } from "./functions/api/ai/monitoring.js";
 
 export default {
   async fetch(request, env, ctx) {
@@ -9,6 +11,9 @@ export default {
     if (url.pathname === "/api/ai/intake") {
       return handleWebsiteIntake(request, env);
     }
+
+    if (url.pathname === "/api/ai/services") return serviceProjects({ request, env, ctx });
+    if (url.pathname === "/api/ai/monitoring") return monitoring({ request, env, ctx });
 
     if (url.pathname.startsWith("/api/ai/auth/")) {
       return handleAuth(request, env);
