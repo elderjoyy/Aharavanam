@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Aharavanam AI | Owner Dashboard</title>
+<style>
+:root{--forest:#244b38;--leaf:#557b52;--sage:#e4ecdf;--cream:#f7f5ed;--ink:#25342b;--muted:#68766c;--line:#e3e8df;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--forest);color:#fff;padding:20px max(20px,calc((100% - 1200px)/2));display:flex;justify-content:space-between;align-items:center;gap:18px}.brand{font-weight:850;letter-spacing:.04em}.sub{color:#d7e4d5;font-size:.9rem}header button{border:1px solid #d7e4d5;background:transparent;color:white;border-radius:9px;padding:9px 13px;cursor:pointer}
+main{max-width:1200px;margin:30px auto;padding:0 20px}.welcome h1{color:var(--forest);font-size:clamp(2rem,4vw,2.8rem);margin:0}.welcome p{color:var(--muted);margin-top:7px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:18px}.stat strong{font-size:1.8rem;color:var(--forest);display:block}.stat span{font-size:.9rem;color:var(--muted)}
+h2{color:var(--forest);margin:30px 0 14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;min-height:230px}.card .icon{font-size:28px}.card h3{color:var(--forest);margin:8px 0}.card p{color:var(--muted);font-size:.95rem}.card a{margin-top:auto;display:inline-block;background:var(--forest);color:white;text-decoration:none;padding:11px 14px;border-radius:9px;font-weight:750;width:max-content}.card.disabled{background:#f0f1ec}.card.disabled a{background:#7b867c}.status{display:inline-block;border-radius:20px;padding:3px 9px;background:var(--sage);color:var(--forest);font-size:.8rem;font-weight:700;margin-bottom:6px}.note{background:var(--sage);border-radius:12px;padding:16px;color:var(--forest);margin:24px 0}.small{font-size:.88rem;color:var(--muted)}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.grid{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}}
+</style></head><body>
+<header><div><div class="brand">🌱 AHARAVANAM AI</div><div class="sub">Private owner control centre · Development lab</div></div><button id="logout">Sign out</button></header>
+<main><section class="welcome"><h1>Owner Dashboard</h1><p>Manage enquiries, land & farm service projects, and field monitoring from one place.</p></section>
+<div class="stats"><div class="stat"><strong id="leadCount">—</strong><span>Enquiries in lead desk</span></div><div class="stat"><strong id="newCount">—</strong><span>New enquiries</span></div><div class="stat"><strong id="projectCount">—</strong><span>Saved service projects</span></div><div class="stat"><strong id="monitorCount">—</strong><span>Monitoring projects</span></div></div>
+<div id="notice" class="note" role="status">Verifying owner session and loading workspace data…</div>
+<h2>Daily work</h2><section class="grid">
+<article class="card"><div class="icon">📥</div><h3>Enquiry Leads Desk</h3><p>Review enquiries, search records, update status and priority, add owner notes and set follow-up dates.</p><a href="/ai/admin/leads.html">Open Leads Desk</a></article>
+<article class="card"><div class="icon">🗂️</div><h3>Service Project Workspace</h3><p>Create and manage land, food forest and farm monitoring project records. Update project status and details.</p><a href="/ai/admin/projects.html">Open Project Workspace</a></article>
+<article class="card"><div class="icon">🌱</div><h3>Service Overview</h3><p>Review the three service concepts, intended workflows, safeguards and current development scope.</p><a href="/ai/admin/services.html">View Service Overview</a></article>
+</section>
+<h2>Three specialist services</h2><section class="grid">
+<article class="card"><span class="status">Intake & project records</span><div class="icon">🧭</div><h3>Land Potential & Development Planner</h3><p>Capture site profile, constraints, goals, land-use options and phased planning inputs. Reports remain manual drafts for now.</p><a href="/ai/admin/projects.html">Create / manage project</a></article>
+<article class="card"><span class="status">Intake & project records</span><div class="icon">🌳</div><h3>Food Forest & Plantation Designer</h3><p>Capture goals, site conditions, planting concepts, candidate species and establishment horizon.</p><a href="/ai/admin/projects.html">Create / manage project</a></article>
+<article class="card"><span class="status">Observation log available</span><div class="icon">📷</div><h3>Remote Farm Intelligence & Monitoring</h3><p>Record dated observations, work completed, concerns and next actions. Current photo field is a reference only, not an upload.</p><a href="/ai/admin/projects.html#monitor">Open monitoring workspace</a></article>
+</section>
+<h2>Coming after workspace validation</h2><section class="grid">
+<article class="card disabled"><span class="status">Not implemented yet</span><div class="icon">📝</div><h3>AI Report Centre</h3><p>Generate structured report drafts, preserve sources and unknowns, and require owner review before delivery.</p></article>
+<article class="card disabled"><span class="status">Not implemented yet</span><div class="icon">👥</div><h3>Customer Records & Portal</h3><p>Customer access, individual report sharing and customer login will be designed separately after internal workflows are tested.</p></article>
+<article class="card disabled"><span class="status">Not implemented yet</span><div class="icon">📎</div><h3>File & Photo Uploads</h3><p>Secure project attachments and field photos will be added with access controls and retention rules.</p></article>
+</section>
+<div class="note"><strong>Development safeguards:</strong> this is the isolated AI lab, not the live Aharavanam website. Use fictional data for testing. No customer portal, external AI API, satellite analytics, IoT, payments or guaranteed yield/ROI/profit advice is active.</div><p class="small">Data counts are read from the development database. If a count cannot load, the page will show an unavailable message rather than a guessed number.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);const note=(s)=>$('notice').textContent=s;
+$('logout').addEventListener('click',async()=>{await fetch('/api/ai/auth/logout',{method:'POST',credentials:'same-origin'});location.replace('/ai/login.html')});
+(async()=>{try{const a=await fetch('/api/ai/auth/session',{cache:'no-store'}),s=await a.json();if(!s.authenticated){location.replace('/ai/login.html');return}
+const [lr,pr]=await Promise.all([fetch('/api/ai/leads',{cache:'no-store'}),fetch('/api/ai/services',{cache:'no-store'})]);if(!lr.ok||!pr.ok)throw Error('Owner session is valid, but one or more workspace counts could not load. Open the relevant desk to check its status.');
+const ld=await lr.json(),pd=await pr.json(),leads=ld.leads||[],projects=pd.projects||[];$('leadCount').textContent=leads.length;$('newCount').textContent=leads.filter(x=>x.status==='new').length;$('projectCount').textContent=projects.length;$('monitorCount').textContent=projects.filter(x=>x.service_type==='farm_monitoring').length;note('Owner session verified. Dashboard counts loaded successfully.');}catch(e){$('leadCount').textContent='—';$('newCount').textContent='—';$('projectCount').textContent='—';$('monitorCount').textContent='—';note(e.message)}})();
+</script></body></html>
